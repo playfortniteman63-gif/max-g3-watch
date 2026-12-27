@@ -103,7 +103,8 @@ fun MaxG3WatchApp() {
                 .background(Color.Black),
             state = listState,
             horizontalAlignment = Alignment.CenterHorizontally,
-            contentPadding = PaddingValues(top = 28.dp, bottom = 36.dp, start = 12.dp, end = 12.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            contentPadding = PaddingValues(top = 30.dp, bottom = 40.dp, start = 14.dp, end = 14.dp)
         ) {
             when (currentScreen) {
                 Screen.HOME -> {
@@ -111,12 +112,11 @@ fun MaxG3WatchApp() {
                         Text(
                             text = if (demoMode) "MAX G3 • DEMO" else "MAX G3 • LIVE",
                             color = if (demoMode) Color(0xFFFFB703) else Color(0xFF00E676),
-                            fontSize = 13.sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
                         ToggleChip(
                             checked = demoMode,
                             onCheckedChange = {
@@ -125,26 +125,37 @@ fun MaxG3WatchApp() {
                             },
                             label = { Text("Demo režim", fontSize = 13.sp) },
                             toggleControl = { Switch(checked = demoMode) },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(42.dp)
                         )
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            text = if (connected || demoMode) "$battery%  •  $speedLimit km/h" else "Odpojeno",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
-                        Text(
-                            text = "VCU 1.6.2 • MCU 1.5.0 • BLE 0.4.0",
-                            fontSize = 10.sp,
-                            color = Color.Gray
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = if (connected || demoMode) "$battery%  •  $speedLimit km/h" else "Odpojeno",
+                                fontSize = 17.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = "VCU 1.6.2 • MCU 1.5.0 • BLE 0.4.0",
+                                fontSize = 9.sp,
+                                color = Color.Gray,
+                                textAlign = TextAlign.Center
+                            )
+                        }
                     }
                     item {
-                        Spacer(Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             listOf("E" to 20, "D" to 25, "S" to 45).forEach { (p, spd) ->
                                 CompactChip(
                                     onClick = {
@@ -160,10 +171,14 @@ fun MaxG3WatchApp() {
                         }
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
                         Chip(
                             onClick = { locked = !locked },
-                            label = { Text(if (locked) "Odemknout koloběžku" else "Zamknout koloběžku") },
+                            label = {
+                                Text(
+                                    text = if (locked) "Odemknout koloběžku" else "Zamknout koloběžku",
+                                    fontSize = 13.sp
+                                )
+                            },
                             modifier = Modifier.fillMaxWidth(),
                             colors = ChipDefaults.chipColors(
                                 backgroundColor = if (locked) Color(0xFFD62828) else Color(0xFF1F2937)
@@ -173,14 +188,19 @@ fun MaxG3WatchApp() {
                     item {
                         Chip(
                             onClick = { currentScreen = Screen.UNDERGLOW },
-                            label = { Text("Underglow (${if (underglowOn) underglowColorName else "Vyp"})") },
+                            label = {
+                                Text(
+                                    text = "Underglow (${if (underglowOn) underglowColorName else "Vyp"})",
+                                    fontSize = 13.sp
+                                )
+                            },
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
                     item {
                         Chip(
                             onClick = { currentScreen = Screen.FLASH },
-                            label = { Text("Flash souboru (.zip)") },
+                            label = { Text("Flash souboru (.zip)", fontSize = 13.sp) },
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -188,16 +208,17 @@ fun MaxG3WatchApp() {
 
                 Screen.UNDERGLOW -> {
                     item {
-                        Text("UNDERGLOW", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 14.sp)
+                        Text("UNDERGLOW", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.sp)
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
                         ToggleChip(
                             checked = underglowOn,
                             onCheckedChange = { underglowOn = it },
                             label = { Text("Podsvícení", fontSize = 13.sp) },
                             toggleControl = { Switch(checked = underglowOn) },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(42.dp)
                         )
                     }
                     item {
@@ -209,7 +230,7 @@ fun MaxG3WatchApp() {
                                     else -> "Static"
                                 }
                             },
-                            label = { Text("Efekt: $underglowMode") },
+                            label = { Text("Efekt: $underglowMode", fontSize = 13.sp) },
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -220,7 +241,13 @@ fun MaxG3WatchApp() {
                                     underglowColorName = name
                                     underglowOn = true
                                 },
-                                label = { Text(name, color = if (name == "White") Color.Black else Color.White) },
+                                label = {
+                                    Text(
+                                        text = name,
+                                        fontSize = 13.sp,
+                                        color = if (name == "White") Color.Black else Color.White
+                                    )
+                                },
                                 colors = ChipDefaults.chipColors(
                                     backgroundColor = if (underglowColorName == name) color else Color(0xFF222222)
                                 ),
@@ -229,10 +256,9 @@ fun MaxG3WatchApp() {
                         }
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
                         Chip(
                             onClick = { currentScreen = Screen.HOME },
-                            label = { Text("← Zpět") },
+                            label = { Text("← Zpět", fontSize = 13.sp) },
                             colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF333333))
                         )
                     }
@@ -243,7 +269,6 @@ fun MaxG3WatchApp() {
                         Text("FLASH FIRMWARE", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.sp)
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
                         Text(
                             text = selectedZipName ?: "Žádný ZIP nevybrán",
                             fontSize = 11.sp,
@@ -252,10 +277,9 @@ fun MaxG3WatchApp() {
                         )
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
                         Chip(
                             onClick = { filePicker.launch(arrayOf("application/zip", "*/*")) },
-                            label = { Text("Vybrat .zip soubor") },
+                            label = { Text("Vybrat .zip soubor", fontSize = 13.sp) },
                             modifier = Modifier.fillMaxWidth(),
                             enabled = !isFlashing
                         )
@@ -263,27 +287,35 @@ fun MaxG3WatchApp() {
                     item {
                         Chip(
                             onClick = { if (!isFlashing) isFlashing = true },
-                            label = { Text(if (isFlashing) "Flashuji..." else "Spustit flash") },
+                            label = { Text(if (isFlashing) "Flashuji..." else "Spustit flash", fontSize = 13.sp) },
                             colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF00B4FF)),
                             modifier = Modifier.fillMaxWidth(),
                             enabled = !isFlashing && (demoMode || selectedZipName != null)
                         )
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
-                        CircularProgressIndicator(
-                            progress = flashProgress,
-                            modifier = Modifier.size(38.dp),
-                            strokeWidth = 4.dp
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(flashStatus, fontSize = 11.sp, color = Color(0xFF00E676), textAlign = TextAlign.Center)
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(vertical = 4.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                progress = flashProgress,
+                                modifier = Modifier.size(38.dp),
+                                strokeWidth = 4.dp
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = flashStatus,
+                                fontSize = 11.sp,
+                                color = Color(0xFF00E676),
+                                textAlign = TextAlign.Center
+                            )
+                        }
                     }
                     item {
-                        Spacer(Modifier.height(6.dp))
                         Chip(
                             onClick = { currentScreen = Screen.HOME },
-                            label = { Text("← Zpět") },
+                            label = { Text("← Zpět", fontSize = 13.sp) },
                             colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF333333)),
                             enabled = !isFlashing
                         )
