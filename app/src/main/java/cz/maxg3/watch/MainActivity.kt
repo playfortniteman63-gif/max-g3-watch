@@ -40,7 +40,6 @@ data class FoundScooter(
     val modelName: String
 )
 
-// Rozpoznání modelu podle názvu / sériového kódu z BLE reklamy
 fun detectScooterModel(name: String): String {
     val upper = name.uppercase()
     return when {
@@ -169,7 +168,6 @@ fun MaxG3WatchApp() {
         }
     }
 
-    // Automatické zastavení skenu po 12 sekundách
     LaunchedEffect(isScanning) {
         if (isScanning) {
             delay(12000)
@@ -178,7 +176,6 @@ fun MaxG3WatchApp() {
         }
     }
 
-    // Odpočet pro "Press power button"
     LaunchedEffect(currentScreen) {
         if (currentScreen == Screen.PAIRING) {
             pairingCountdown = 30
@@ -256,7 +253,6 @@ fun MaxG3WatchApp() {
             contentPadding = PaddingValues(top = 30.dp, bottom = 40.dp, start = 14.dp, end = 14.dp)
         ) {
             when (currentScreen) {
-                // --- STARTOVACÍ OBRAZOVKA ---
                 Screen.CONNECT -> {
                     item {
                         Text(
@@ -336,7 +332,6 @@ fun MaxG3WatchApp() {
                     }
                 }
 
-                // --- OBRAZOVKA: PRESS POWER BUTTON ---
                 Screen.PAIRING -> {
                     item {
                         Text(
@@ -394,7 +389,6 @@ fun MaxG3WatchApp() {
                     }
                 }
 
-                // --- HLAVNÍ MENU ---
                 Screen.HOME -> {
                     item {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -479,4 +473,10 @@ fun MaxG3WatchApp() {
                         )
                     }
                     item {
-               
+                        Chip(
+                            onClick = { currentScreen = Screen.FLASH },
+                            label = { Text("Flash souboru (.zip)", fontSize = 13.sp) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+             
