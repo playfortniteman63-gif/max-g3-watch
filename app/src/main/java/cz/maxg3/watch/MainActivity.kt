@@ -479,4 +479,100 @@ fun MaxG3WatchApp() {
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
-             
+                                 item {
+                        Chip(
+                            onClick = {
+                                connectedScooter = null
+                                demoMode = false
+                                currentScreen = Screen.CONNECT
+                            },
+                            label = { Text("← Odpojit / Zpět", fontSize = 12.sp) },
+                            colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF333333)),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+
+                Screen.UNDERGLOW -> {
+                    item { Text("UNDERGLOW", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.sp) }
+                    item {
+                        ToggleChip(
+                            checked = underglowOn,
+                            onCheckedChange = { underglowOn = it },
+                            label = { Text("Podsvícení", fontSize = 13.sp) },
+                            toggleControl = { Switch(checked = underglowOn) },
+                            modifier = Modifier.fillMaxWidth().height(42.dp)
+                        )
+                    }
+                    item {
+                        Chip(
+                            onClick = {
+                                underglowMode = when (underglowMode) {
+                                    "Static" -> "Breathing"
+                                    "Breathing" -> "Flash"
+                                    else -> "Static"
+                                }
+                            },
+                            label = { Text("Efekt: $underglowMode", fontSize = 13.sp) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    underglowColors.forEach { (name, color) ->
+                        item {
+                            Chip(
+                                onClick = { underglowColorName = name; underglowOn = true },
+                                label = { Text(name, fontSize = 13.sp, color = if (name == "White") Color.Black else Color.White) },
+                                colors = ChipDefaults.chipColors(backgroundColor = if (underglowColorName == name) color else Color(0xFF222222)),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+                    item {
+                        Chip(
+                            onClick = { currentScreen = Screen.HOME },
+                            label = { Text("← Zpět", fontSize = 13.sp) },
+                            colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF333333))
+                        )
+                    }
+                }
+
+                Screen.FLASH -> {
+                    item { Text("FLASH FIRMWARE", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.sp) }
+                    item { Text(selectedZipName ?: "Žádný ZIP nevybrán", fontSize = 11.sp, color = Color.LightGray, textAlign = TextAlign.Center) }
+                    item {
+                        Chip(
+                            onClick = { filePicker.launch(arrayOf("application/zip", "*/*")) },
+                            label = { Text("Vybrat .zip soubor", fontSize = 13.sp) },
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !isFlashing
+                        )
+                    }
+                    item {
+                        Chip(
+                            onClick = { if (!isFlashing) isFlashing = true },
+                            label = { Text(if (isFlashing) "Flashuji..." else "Spustit flash", fontSize = 13.sp) },
+                            colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF00B4FF)),
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !isFlashing && (demoMode || selectedZipName != null)
+                        )
+                    }
+                    item {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 4.dp)) {
+                            CircularProgressIndicator(progress = flashProgress, modifier = Modifier.size(38.dp), strokeWidth = 4.dp)
+                            Spacer(Modifier.height(6.dp))
+                            Text(flashStatus, fontSize = 11.sp, color = Color(0xFF00E676), textAlign = TextAlign.Center)
+                        }
+                    }
+                    item {
+                        Chip(
+                            onClick = { currentScreen = Screen.HOME },
+                            label = { Text("← Zpět", fontSize = 13.sp) },
+                            colors = ChipDefaults.chipColors(backgroundColor = Color(0xFF333333)),
+                            enabled = !isFlashing
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
